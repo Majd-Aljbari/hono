@@ -10,6 +10,7 @@
     "@tsconfig/node-ts"
   ],
   "include": ["src/**/*", "test/**/*", "scripts/*"],
+  "exclude": ["test/lasttest/**/*", "node_modules", "dist"],
   "compilerOptions": {
     // uebersetzter JS-Code im Hinblick auf Module. "nodenext" erfordert dasselbe fuer "moduleResolution"
     "module": "nodenext",
