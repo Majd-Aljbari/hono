@@ -13,11 +13,12 @@
 -- You should have received a copy of the GNU General Public License
 -- along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
--- Aufruf:   psql --dbname=buch --username=postgres --file=/init/buch/sql/copy-csv.sql
+-- Aufruf:   psql --dbname=hochschule --username=postgres --file=/init/hochschule/sql/copy-csv.sql
 
-SET search_path TO buch;
+SET search_path TO hochschule;
 
 -- https://www.postgresql.org/docs/current/sql-copy.html
-COPY buch FROM '/init/buch/csv/buch.csv' (FORMAT csv, DELIMITER ';', HEADER true);
-COPY titel FROM '/init/buch/csv/titel.csv' (FORMAT csv, DELIMITER ';', HEADER true);
-COPY abbildung FROM '/init/buch/csv/abbildung.csv' (FORMAT csv, DELIMITER ';', HEADER true);
+-- Reihenfolge: erst die Eltern-Tabelle, dann die Tabellen mit Fremdschluessel
+COPY hochschule FROM '/init/hochschule/csv/hochschule.csv' (FORMAT csv, DELIMITER ';', HEADER true);
+COPY adresse FROM '/init/hochschule/csv/adresse.csv' (FORMAT csv, DELIMITER ';', HEADER true);
+COPY student FROM '/init/hochschule/csv/student.csv' (FORMAT csv, DELIMITER ';', HEADER true);
