@@ -1,19 +1,34 @@
-// Copyright (C) 2021 - present Juergen Zimmermann, Hochschule Karlsruhe
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-//
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with this program. If not, see <https://www.gnu.org/licenses/>.
+// // Copyright (C) 2021 - present Juergen Zimmermann, Hochschule Karlsruhe
+// //
+// // This program is free software: you can redistribute it and/or modify
+// // it under the terms of the GNU General Public License as published by
+// // the Free Software Foundation, either version 3 of the License, or
+// // (at your option) any later version.
+// //
+// // This program is distributed in the hope that it will be useful,
+// // but WITHOUT ANY WARRANTY; without even the implied warranty of
+// // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// // GNU General Public License for more details.
+// //
+// // You should have received a copy of the GNU General Public License
+// // along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+// import { Hono } from 'hono';
+
+// /**
+//  * Das Modul besteht aus dem Router für Liveness und Readiness.
+//  * @packageDocumentation
+//  */
+// export const router = new Hono();
+
+// router.get('/liveness', (c) => c.json({ status: 'up' }));
+
+// // TODO "SELECT 1" mit Prisma
+// router.get('/readiness', (c) => c.json({ status: 'up' }));
 
 import { Hono } from 'hono';
+import { db } from '../config/db.mts';
+import { sql } from 'drizzle-orm';
 
 /**
  * Das Modul besteht aus dem Router für Liveness und Readiness.
@@ -23,5 +38,13 @@ export const router = new Hono();
 
 router.get('/liveness', (c) => c.json({ status: 'up' }));
 
-// TODO "SELECT 1" mit Prisma
-router.get('/readiness', (c) => c.json({ status: 'up' }));
+// Readiness: DB erreichbar? "SELECT 1" mit Drizzle
+router.get('/readiness', async (c) => {
+    try {
+        await db.execute(sql`select 1`);
+        return c.json({ status: 'up' });
+    } catch {
+        // oxlint-disable-next-line no-magic-numbers
+        return c.json({ status: 'down' }, 503);
+    }
+});
