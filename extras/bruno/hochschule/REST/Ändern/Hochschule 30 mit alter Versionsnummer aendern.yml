@@ -1,0 +1,44 @@
+info:
+  name: Hochschule 30 mit alter Versionsnummer aendern
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{restUrl}}/:id"
+  headers:
+    - name: If-Match
+      value: '"-1"'
+  params:
+    - name: id
+      value: "30"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Esslingen Update",
+        "homepage": "https://update.hs-esslingen.de"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "412"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+    - expression: res.body.statusCode
+      operator: eq
+      value: "412"
+    - expression: res.body.detail
+      operator: contains
+      value: Versionsnummer
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

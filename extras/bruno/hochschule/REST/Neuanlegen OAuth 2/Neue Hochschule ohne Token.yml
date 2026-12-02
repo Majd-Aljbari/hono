@@ -1,0 +1,37 @@
+info:
+  name: Neue Hochschule ohne Token
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Ohne Token",
+        "homepage": "https://www.hs-ohnetoken.de",
+        "adresse": {
+          "strasse": "Teststrasse",
+          "hausnummer": "1",
+          "plz": "76133",
+          "ort": "Karlsruhe"
+        }
+      }
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

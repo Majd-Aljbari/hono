@@ -1,0 +1,36 @@
+info:
+  name: Neuanlegen Bearer Token
+  type: folder
+  seq: 8
+
+request:
+  auth:
+    type: bearer
+    token: "{{TOKEN}}"
+  scripts:
+    - type: before-request
+      code: |-
+        // "Developer Mode" statt "Safe Mode" in Bruno erforderlich
+        const https = require('node:https');
+
+        const httpsAgent = new https.Agent({
+          rejectUnauthorized: false,
+        });
+
+        const tokenUrl = bru.getCollectionVar('tokenUrl');
+        const username = bru.getEnvVar('username');
+        const password = bru.getEnvVar('password');
+
+        const response = await bru.sendRequest({
+          method: 'QUERY',
+          url: tokenUrl,
+          data: { username, password },
+          httpsAgent,
+        });
+
+        const token = response.data.access_token;
+        bru.setVar('TOKEN', token);
+
+docs:
+  content: Über die REST-Schnittstelle neue Hochschulen per Bearer Token anlegen
+  type: text/markdown

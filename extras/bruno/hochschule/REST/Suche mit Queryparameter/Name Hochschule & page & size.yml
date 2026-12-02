@@ -1,0 +1,42 @@
+info:
+  name: Name Hochschule & page & size
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{restUrl}}?name=Hochschule&page=1&size=2"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: name
+      value: Hochschule
+      type: query
+    - name: page
+      value: "1"
+      type: query
+    - name: size
+      value: "2"
+      type: query
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body
+      operator: isNotEmpty
+    - expression: res.body[0].hochschule.name
+      operator: contains
+      value: Karlsruhe
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

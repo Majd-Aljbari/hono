@@ -1,0 +1,49 @@
+info:
+  name: Neue Hochschule
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Furtwangen Bearer",
+        "homepage": "https://www.hs-furtwangen.de",
+        "adresse": {
+          "strasse": "Robert-Gerwig-Platz",
+          "hausnummer": "1",
+          "plz": "78120",
+          "ort": "Furtwangen"
+        },
+        "studenten": [
+          {
+            "matrikelnummer": "880001",
+            "vorname": "Max",
+            "nachname": "Mustermann",
+            "email": "max.mustermann@hs-furtwangen.de"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers.location
+      operator: matches
+      value: \/rest\/[1-9]\d*$
+    - expression: res.body
+      operator: isString
+    - expression: res.body
+      operator: isEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

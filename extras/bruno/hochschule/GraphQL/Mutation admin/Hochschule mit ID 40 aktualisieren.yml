@@ -1,0 +1,44 @@
+info:
+  name: Hochschule mit ID 40 aktualisieren
+  type: graphql
+  seq: 5
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      mutation {
+        updateHochschule(
+          id: "40",
+          version: 0,
+          input: {
+            name: "Hochschule Ravensburg-Weingarten GraphQL Update",
+            homepage: "https://update.rwu.de"
+          }
+        )
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.headers['content-type']
+      operator: matches
+      value: ^application\/graphql-response\+json(; charset=utf-8)?$
+    - expression: res.body.data.updateHochschule
+      operator: isNumber
+    - expression: res.body.data.updateHochschule
+      operator: gte
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

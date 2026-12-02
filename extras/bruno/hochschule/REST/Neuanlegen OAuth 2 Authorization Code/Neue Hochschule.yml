@@ -1,0 +1,37 @@
+info:
+  name: Neue Hochschule
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Offenburg",
+        "homepage": "https://www.hs-offenburg.de",
+        "adresse": {
+          "strasse": "Badstrasse",
+          "hausnummer": "24",
+          "plz": "77652",
+          "ort": "Offenburg"
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers.location
+      operator: matches
+      value: \/rest\/[1-9]\d*$
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

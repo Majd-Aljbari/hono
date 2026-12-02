@@ -1,0 +1,27 @@
+info:
+  name: Ohne Body ohne Token (401)
+  type: http
+  seq: 8
+
+http:
+  method: QUERY
+  url: "{{restUrl}}"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+    - expression: res.headers['content-type']
+      operator: eq
+      value: application/problem+json
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

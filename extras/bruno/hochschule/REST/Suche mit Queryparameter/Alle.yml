@@ -1,0 +1,39 @@
+info:
+  name: Alle
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{restUrl}}"
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Body: mind. 1 Hochschule mit ID', () => {
+          res.getBody()
+            .map(row => row.hochschule.id)
+            .forEach(id => expect(id).to.be.above(0));
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.headers['content-type']
+      operator: matches
+      value: ^application\/json(; charset=utf-8)?$
+    - expression: res.body
+      operator: isArray
+    - expression: res.body
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,11 @@
+info:
+  name: Token
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit
+
+docs:
+  content: Token-Abruf für GraphQL-Mutations über den Auth-Endpunkt
+  type: text/markdown

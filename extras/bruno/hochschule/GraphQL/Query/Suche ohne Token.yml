@@ -1,0 +1,39 @@
+info:
+  name: Suche ohne Token (UNAUTHORIZED)
+  type: graphql
+  seq: 10
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen {
+          id
+          name
+        }
+      }
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.errors
+      operator: isArray
+    - expression: res.body.errors[0].extensions.code
+      operator: eq
+      value: UNAUTHORIZED
+    - expression: res.body.data
+      operator: isNull
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

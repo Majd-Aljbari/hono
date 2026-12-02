@@ -1,0 +1,47 @@
+info:
+  name: Neue Hochschule mit ungueltigen Daten
+  type: graphql
+  seq: 2
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      mutation {
+        createHochschule(
+          input: {
+            name: "X",
+            homepage: "keine-url",
+            adresse: {
+              strasse: "",
+              hausnummer: "",
+              plz: "123",
+              ort: ""
+            }
+          }
+        )
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.errors
+      operator: isArray
+    - expression: res.body.errors[0].extensions.code
+      operator: eq
+      value: BAD_USER_INPUT
+    - expression: res.body.data
+      operator: isNull
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

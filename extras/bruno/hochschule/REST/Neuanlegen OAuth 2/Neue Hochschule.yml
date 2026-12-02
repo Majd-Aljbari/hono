@@ -1,0 +1,49 @@
+info:
+  name: Neue Hochschule
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Konstanz",
+        "homepage": "https://www.htwg-konstanz.de",
+        "adresse": {
+          "strasse": "Alfred-Wachtel-Strasse",
+          "hausnummer": "8",
+          "plz": "78462",
+          "ort": "Konstanz"
+        },
+        "studenten": [
+          {
+            "matrikelnummer": "770001",
+            "vorname": "Anna",
+            "nachname": "Beispiel",
+            "email": "anna.beispiel@htwg-konstanz.de"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers.location
+      operator: matches
+      value: \/rest\/[1-9]\d*$
+    - expression: res.body
+      operator: isString
+    - expression: res.body
+      operator: isEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

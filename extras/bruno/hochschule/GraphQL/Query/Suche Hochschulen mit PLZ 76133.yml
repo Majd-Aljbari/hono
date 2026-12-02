@@ -1,0 +1,43 @@
+info:
+  name: Suche Hochschulen mit PLZ 76133
+  type: graphql
+  seq: 5
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen(suchparameter: { plz: "76133" }) {
+          id
+          name
+          adresse {
+            plz
+            ort
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.data.hochschulen
+      operator: isArray
+    - expression: res.body.data.hochschulen
+      operator: isNotEmpty
+    - expression: res.body.data.hochschulen[0].adresse.plz
+      operator: eq
+      value: "76133"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

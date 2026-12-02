@@ -1,0 +1,45 @@
+info:
+  name: Suche Hochschulen mit Ort Esslingen
+  type: graphql
+  seq: 4
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen(suchparameter: { ort: "Esslingen" }) {
+          id
+          name
+          adresse {
+            strasse
+            hausnummer
+            plz
+            ort
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.data.hochschulen
+      operator: isArray
+    - expression: res.body.data.hochschulen
+      operator: isNotEmpty
+    - expression: res.body.data.hochschulen[0].adresse.ort
+      operator: eq
+      value: Esslingen
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

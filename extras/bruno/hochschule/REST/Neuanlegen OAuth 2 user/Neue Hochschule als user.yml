@@ -1,0 +1,37 @@
+info:
+  name: Neue Hochschule als user
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hochschule Ulm User",
+        "homepage": "https://www.thu.de",
+        "adresse": {
+          "strasse": "Prittwitzstrasse",
+          "hausnummer": "10",
+          "plz": "89075",
+          "ort": "Ulm"
+        }
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers.location
+      operator: matches
+      value: \/rest\/[1-9]\d*$
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

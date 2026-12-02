@@ -1,0 +1,61 @@
+info:
+  name: Neue Hochschule
+  type: graphql
+  seq: 1
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      mutation {
+        createHochschule(
+          input: {
+            name: "Hochschule Heilbronn GraphQL",
+            homepage: "https://www.hs-heilbronn.de",
+            adresse: {
+              strasse: "Max-Planck-Strasse",
+              hausnummer: "39",
+              plz: "74081",
+              ort: "Heilbronn"
+            },
+            studenten: [
+              {
+                matrikelnummer: "660001",
+                vorname: "Lukas",
+                nachname: "Weber",
+                email: "lukas.weber@hs-heilbronn.de"
+              }
+            ]
+          }
+        )
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Body mit neuer ID', () => {
+          const { data } = res.getBody();
+          const id = parseInt(data.createHochschule, 10);
+          expect(id).to.be.above(0);
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.headers['content-type']
+      operator: matches
+      value: ^application\/graphql-response\+json(; charset=utf-8)?$
+    - expression: res.body.data.createHochschule
+      operator: isString
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

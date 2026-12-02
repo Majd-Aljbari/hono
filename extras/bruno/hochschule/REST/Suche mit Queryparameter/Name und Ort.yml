@@ -1,0 +1,38 @@
+info:
+  name: Name und Ort
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{restUrl}}?name=Hochschule&ort=Mannheim"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: name
+      value: Hochschule
+      type: query
+    - name: ort
+      value: Mannheim
+      type: query
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body
+      operator: isNotEmpty
+    - expression: res.body[0].adresse.ort
+      operator: eq
+      value: Mannheim
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

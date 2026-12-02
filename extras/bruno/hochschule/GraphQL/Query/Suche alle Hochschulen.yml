@@ -1,0 +1,61 @@
+info:
+  name: Suche alle Hochschulen
+  type: graphql
+  seq: 2
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen {
+          id
+          version
+          name
+          homepage
+          adresse {
+            strasse
+            hausnummer
+            plz
+            ort
+          }
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test('Alle Hochschulen mit gueltigen Properties', () => {
+          res.getBody()
+            .data
+            .hochschulen
+            .forEach(h => {
+              expect(h.id).to.be.a('string');
+              expect(parseInt(h.id, 10)).to.be.above(0);
+              expect(h.version).to.be.a('number').that.is.gte(0);
+              expect(h.name).to.be.a('string').that.is.not.empty;
+            });
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.headers['content-type']
+      operator: matches
+      value: ^application\/graphql-response\+json(; charset=utf-8)?$
+    - expression: res.body.data.hochschulen
+      operator: isArray
+    - expression: res.body.data.hochschulen
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

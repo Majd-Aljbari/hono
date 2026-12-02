@@ -1,0 +1,25 @@
+info:
+  name: Refresh Access Token
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{oidcTokenUrl}}"
+  body:
+    type: form-urlencoded
+    data:
+      - name: grant_type
+        value: refresh_token
+      - name: refresh_token
+        value: "{{REFRESH_TOKEN}}"
+  auth:
+    type: basic
+    username: "{{clientId}}"
+    password: "{{clientSecret}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

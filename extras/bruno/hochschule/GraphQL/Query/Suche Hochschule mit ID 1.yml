@@ -1,0 +1,69 @@
+info:
+  name: Suche Hochschule mit ID 1
+  type: graphql
+  seq: 1
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      query ($id: ID! = "1") {
+        hochschule(id: $id) {
+          id
+          version
+          name
+          homepage
+          adresse {
+            id
+            strasse
+            hausnummer
+            plz
+            ort
+          }
+          studenten {
+            id
+            matrikelnummer
+            vorname
+            nachname
+            email
+          }
+        }
+      }
+    variables: |-
+      {
+        "id": "1"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.headers['content-type']
+      operator: matches
+      value: ^application\/graphql-response\+json(; charset=utf-8)?$
+    - expression: res.body.data.hochschule.id
+      operator: eq
+      value: "1"
+    - expression: res.body.data.hochschule.version
+      operator: gte
+      value: "0"
+    - expression: res.body.data.hochschule.name
+      operator: isString
+    - expression: res.body.data.hochschule.name
+      operator: isNotEmpty
+    - expression: res.body.data.hochschule.adresse.plz
+      operator: isString
+    - expression: res.body.data.hochschule.studenten
+      operator: isArray
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
