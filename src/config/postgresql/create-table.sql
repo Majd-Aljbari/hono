@@ -13,93 +13,52 @@
 -- You should have received a copy of the GNU General Public License
 -- along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
--- Aufruf:   psql --dbname=buch --username=buch --file=/init/buch/sql/create-table.sql
-
--- text statt varchar(n):
--- "There is no performance difference among these three types, apart from a few extra CPU cycles
--- to check the length when storing into a length-constrained column"
--- ggf. CHECK(char_length(nachname) <= 255)
+-- Aufruf:   psql --dbname=hochschule --username=hochschule --file=/init/hochschule/sql/create-table.sql
 
 -- Indexe auflisten:
--- psql --dbname=buch --username=buch
+-- psql --dbname=hochschule --username=hochschule
 --  SELECT   tablename, indexname, indexdef, tablespace
 --  FROM     pg_indexes
---  WHERE    schemaname = 'buch'
+--  WHERE    schemaname = 'hochschule'
 --  ORDER BY tablename, indexname;
 --  \q
 
 -- https://www.postgresql.org/docs/current/manage-ag-tablespaces.html
-SET default_tablespace = buchspace;
+SET default_tablespace = hochschulespace;
 
--- https://www.postgresql.org/docs/current/app-psql.html
--- https://www.postgresql.org/docs/current/ddl-schemas.html
--- https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-CREATE
 -- "user-private schema" (Default-Schema: public)
-CREATE SCHEMA IF NOT EXISTS AUTHORIZATION buch;
+CREATE SCHEMA IF NOT EXISTS AUTHORIZATION hochschule;
 
-ALTER ROLE buch SET search_path = 'buch';
-set search_path to 'buch';
+ALTER ROLE hochschule SET search_path = 'hochschule';
+set search_path to 'hochschule';
 
--- https://www.postgresql.org/docs/current/sql-createtype.html
--- https://www.postgresql.org/docs/current/datatype-enum.html
-CREATE TYPE buchart AS ENUM ('EPUB', 'HARDCOVER', 'PAPERBACK');
-
--- https://www.postgresql.org/docs/current/sql-createtable.html
--- https://www.postgresql.org/docs/current/datatype.html
-CREATE TABLE IF NOT EXISTS buch (
-                  -- https://www.postgresql.org/docs/current/datatype-numeric.html#DATATYPE-INT
-                  -- https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS
-                  -- impliziter Index fuer Primary Key
-                  -- "GENERATED ALWAYS AS IDENTITY" gemaess SQL-Standard
-                  -- entspricht SERIAL mit generierter Sequenz buch_id_seq
+CREATE TABLE IF NOT EXISTS hochschule (
     id            integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
-                  -- https://www.postgresql.org/docs/current/ddl-constraints.html#id-1.5.4.6.6
     version       integer NOT NULL DEFAULT 0,
-                  -- impliziter Index als B-Baum durch UNIQUE
-                  -- https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS
-    isbn          text NOT NULL UNIQUE,
-                  -- https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS
-                  -- https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    rating        integer NOT NULL CHECK (rating >= 0 AND rating <= 5) DEFAULT 0,
-    art           buchart,
-                  -- https://www.postgresql.org/docs/current/datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL
-                  -- 10 Stellen, davon 2 Nachkommastellen
-    preis         decimal(8,2) NOT NULL,
-    rabatt        decimal(4,3) NOT NULL,
-                  -- https://www.postgresql.org/docs/current/datatype-boolean.html
-    lieferbar     boolean NOT NULL DEFAULT FALSE,
-                  -- https://www.postgresql.org/docs/current/datatype-datetime.html
-    datum         date,
+    name          text NOT NULL UNIQUE,
     homepage      text,
-                  -- https://www.postgresql.org/docs/current/datatype-json.html
-    schlagwoerter jsonb,
-                  -- https://www.postgresql.org/docs/current/datatype-datetime.html
     erzeugt       timestamp NOT NULL DEFAULT NOW(),
     aktualisiert  timestamp NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS titel (
-    id          integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
-    titel       text NOT NULL,
-    untertitel  text,
-                -- https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK
-    buch_id     integer NOT NULL UNIQUE REFERENCES buch ON DELETE CASCADE
+-- 1:1-Beziehung: UNIQUE auf dem Fremdschluessel
+CREATE TABLE IF NOT EXISTS adresse (
+    id             integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
+    strasse        text NOT NULL,
+    hausnummer     text NOT NULL,
+    plz            text NOT NULL CHECK (plz ~ '^\d{5}$'),
+    ort            text NOT NULL,
+    hochschule_id  integer NOT NULL UNIQUE REFERENCES hochschule ON DELETE CASCADE
 );
+CREATE INDEX IF NOT EXISTS adresse_plz_idx ON adresse(plz);
 
-
-CREATE TABLE IF NOT EXISTS abbildung (
+-- 1:n-Beziehung: Fremdschluessel ohne UNIQUE
+CREATE TABLE IF NOT EXISTS student (
     id              integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
-    beschriftung    text NOT NULL,
-    content_type    text NOT NULL,
-    buch_id         integer NOT NULL REFERENCES buch ON DELETE CASCADE
+    matrikelnummer  text NOT NULL UNIQUE,
+    vorname         text NOT NULL,
+    nachname        text NOT NULL,
+    email           text NOT NULL UNIQUE,
+    hochschule_id   integer NOT NULL REFERENCES hochschule ON DELETE CASCADE
 );
-CREATE INDEX IF NOT EXISTS abbildung_buch_id_idx ON abbildung(buch_id);
-
-CREATE TABLE IF NOT EXISTS buch_file (
-    id              integer GENERATED ALWAYS AS IDENTITY(START WITH 1000) PRIMARY KEY,
-    data            bytea NOT NULL,
-    filename        text NOT NULL,
-    mimetype        text,
-    buch_id         integer NOT NULL UNIQUE REFERENCES buch ON DELETE CASCADE
-);
-CREATE INDEX IF NOT EXISTS buch_file_buch_id_idx ON buch_file(buch_id);
+CREATE INDEX IF NOT EXISTS student_hochschule_id_idx ON student(hochschule_id);
