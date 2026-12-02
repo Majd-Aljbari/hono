@@ -1,0 +1,46 @@
+{
+  "realm": "javascript",
+  "enabled": true,
+  "accessTokenLifespan": 1800,
+  "ssoSessionIdleTimeout": 3600,
+  "roles": {
+    "realm": [
+      { "name": "admin" },
+      { "name": "user" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "javascript-client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "yPbRUMZTstne8CcqJhqlEuH6IPQNroa3mxErr5lrNvUI5vUMRR5W1LVK2d0PIaKxCAYMX3iifji7ojCt6xBDnY",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["https://localhost:3000/*", "http://localhost:3000/*"],
+      "webOrigins": ["+"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Hochschule",
+      "email": "admin@hochschule.de",
+      "credentials": [{ "type": "password", "value": "p", "temporary": false }],
+      "realmRoles": ["admin", "user"]
+    },
+    {
+      "username": "user",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "User",
+      "lastName": "Hochschule",
+      "email": "user@hochschule.de",
+      "credentials": [{ "type": "password", "value": "p", "temporary": false }],
+      "realmRoles": ["user"]
+    }
+  ]
+}
