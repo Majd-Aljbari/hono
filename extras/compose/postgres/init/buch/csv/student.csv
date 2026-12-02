@@ -1,0 +1,9 @@
+id;matrikelnummer;vorname;nachname;email;hochschule_id
+1;100001;Anna;Schmidt;anna.schmidt@example.com;1
+2;100002;Ben;Mueller;ben.mueller@example.com;1
+20;200001;Clara;Wagner;clara.wagner@example.com;20
+21;200002;David;Becker;david.becker@example.com;20
+30;300001;Eva;Hoffmann;eva.hoffmann@example.com;30
+40;400001;Felix;Schaefer;felix.schaefer@example.com;40
+50;500001;Greta;Koch;greta.koch@example.com;50
+60;600001;Hannes;Bauer;hannes.bauer@example.com;60
