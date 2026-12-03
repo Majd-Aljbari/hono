@@ -100,8 +100,9 @@ hochschuleRouter.on('QUERY', '/', rolesRequired('admin', 'user'), async (c: Cont
     let body: Record<string, unknown> = {};
     const rawText = await c.req.text();
     if (rawText.trim().length > 0) {
+        let parsed: unknown;
         try {
-            body = JSON.parse(rawText) as Record<string, unknown>;
+            parsed = JSON.parse(rawText);
         } catch {
             return c.json(
                 {
@@ -113,6 +114,18 @@ hochschuleRouter.on('QUERY', '/', rolesRequired('admin', 'user'), async (c: Cont
                 400,
             );
         }
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+            return c.json(
+                {
+                    type: 'https://httpstatuses.com/400',
+                    title: 'Bad Request',
+                    status: 400,
+                    detail: 'Request-Body muss ein JSON-Objekt sein.',
+                },
+                400,
+            );
+        }
+        body = parsed as Record<string, unknown>;
     }
 
     const suchparameter = new Suchparameter({
