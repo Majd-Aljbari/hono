@@ -1,7 +1,6 @@
 id;strasse;hausnummer;plz;ort;hochschule_id
-1;Moltkestrasse;30;76133;Karlsruhe;1
-20;Paul-Wittsack-Strasse;10;68163;Mannheim;20
-30;Flandernstrasse;101;73732;Esslingen;30
-40;Alteburgstrasse;150;72762;Reutlingen;40
-50;Badstrasse;24;77652;Offenburg;50
-60;Max-Planck-Strasse;39;74081;Heilbronn;60
+1000;Moltkestraße;30;76133;Karlsruhe;1000
+1001;Kaiserstraße;1;76131;Karlsruhe;1001
+1002;Coblitzallee;1;68163;Mannheim;1002
+1003;Tiefenbronner Straße;150;75175;Pforzheim;1003
+1004;Max-Planck-Straße;39;74081;Heilbronn;1004

@@ -22,3 +22,8 @@ SET search_path TO hochschule;
 COPY hochschule FROM '/init/hochschule/csv/hochschule.csv' (FORMAT csv, DELIMITER ';', HEADER true);
 COPY adresse FROM '/init/hochschule/csv/adresse.csv' (FORMAT csv, DELIMITER ';', HEADER true);
 COPY student FROM '/init/hochschule/csv/student.csv' (FORMAT csv, DELIMITER ';', HEADER true);
+
+-- Identity-Sequenzen nach expliziten IDs aus CSV zuruecksetzen
+SELECT setval(pg_get_serial_sequence('hochschule.hochschule', 'id'), COALESCE((SELECT MAX(id) FROM hochschule.hochschule), 999));
+SELECT setval(pg_get_serial_sequence('hochschule.adresse', 'id'), COALESCE((SELECT MAX(id) FROM hochschule.adresse), 999));
+SELECT setval(pg_get_serial_sequence('hochschule.student', 'id'), COALESCE((SELECT MAX(id) FROM hochschule.student), 999));
