@@ -34,6 +34,7 @@ import { responseTime } from './logger/response-time.mts';
 import { secureHeaders } from 'hono/secure-headers';
 import { showRoutes } from 'hono/dev';
 import { trackMetrics } from './monitoring/prometheus-metrics.mts';
+import { trimTrailingSlash } from 'hono/trailing-slash';
 
 /**
  * Web-Applikation mit Hono.
@@ -50,7 +51,8 @@ const securityHeaders = defineMiddleware(async (c: Context, next: Next) => {
     return await next();
 });
 
-app.use(secureHeaders(), cors(corsOptions), securityHeaders, compress());
+app.use(trimTrailingSlash());
+app.use(secureHeaders(), cors(corsOptions), securityHeaders);
 app.use(trackMetrics);
 
 if (logger.isLevelEnabled('debug')) {

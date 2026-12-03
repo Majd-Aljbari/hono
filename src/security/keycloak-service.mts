@@ -183,7 +183,11 @@ const logPayload = (responseBody: unknown) => {
     const payload = JSON.parse(payloadDecoded);
     const { azp, exp, resource_access } = payload;
     logger.debug('logPayload: exp=%s', exp);
-    const { roles } = resource_access[azp];
+    const clientRoles = resource_access?.[azp];
+    if (!clientRoles) {
+        return;
+    }
+    const { roles } = clientRoles;
 
     logger.debug('logPayload: roles=%o', roles);
 };
