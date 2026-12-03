@@ -15,7 +15,7 @@ describe('DELETE /rest/:id', () => {
 
     const createHochschule = async (token: string) => {
         const created = await client.post<null>(
-            '/',
+            '',
             {
                 name: `Delete Test HS ${Date.now()}`,
                 adresse: {

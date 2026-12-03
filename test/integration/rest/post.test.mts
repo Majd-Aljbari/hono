@@ -57,7 +57,7 @@ describe('POST /rest', () => {
             ],
         };
 
-        const { status, headers } = await client.post<null>('/', hochschule, {
+        const { status, headers } = await client.post<null>('', hochschule, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -84,7 +84,7 @@ describe('POST /rest', () => {
             ],
         };
 
-        const { status, headers } = await client.post<null>('/', hochschule, {
+        const { status, headers } = await client.post<null>('', hochschule, {
             headers: { Authorization: `${BEARER} ${userToken}` },
         });
 
@@ -101,7 +101,7 @@ describe('POST /rest', () => {
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: '44444', ort: 'Testort' },
         };
 
-        const { status } = await client.post('/', hochschule, {
+        const { status } = await client.post('', hochschule, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -114,7 +114,7 @@ describe('POST /rest', () => {
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: 'FALSCH', ort: 'Testort' },
         };
 
-        const { status } = await client.post('/', hochschule, {
+        const { status } = await client.post('', hochschule, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -127,7 +127,7 @@ describe('POST /rest', () => {
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: '55555', ort: 'Testort' },
         };
 
-        const { status } = await client.post('/', hochschule);
+        const { status } = await client.post('', hochschule);
 
         expect(status).toBe(401);
     });

@@ -15,7 +15,7 @@ describe('PUT /rest/:id', () => {
         userToken = await getToken('user', 'p');
 
         const created = await client.post<null>(
-            '/',
+            '',
             {
                 name: `PUT Test HS ${Date.now()}`,
                 homepage: 'https://www.put-test.de',

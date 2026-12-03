@@ -102,7 +102,7 @@ describe('GET /rest', () => {
     });
 
     it('alle Hochschulen - 200', async () => {
-        const { status, headers, data } = await client.get<unknown[]>('/', {
+        const { status, headers, data } = await client.get<unknown[]>('', {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -112,7 +112,8 @@ describe('GET /rest', () => {
     });
 
     it('Suche nach Name - 200', async () => {
-        const { status, data } = await client.get<{ name: string }[]>('/?name=Karlsruhe', {
+        const { status, data } = await client.get<{ name: string }[]>('', {
+            params: { name: 'Karlsruhe' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -124,7 +125,8 @@ describe('GET /rest', () => {
     });
 
     it('Suche nach PLZ - 200', async () => {
-        const { status, data } = await client.get<{ id: number }[]>('/?plz=76133', {
+        const { status, data } = await client.get<{ id: number }[]>('', {
+            params: { plz: '76133' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -133,7 +135,8 @@ describe('GET /rest', () => {
     });
 
     it('Suche nach Ort - 200', async () => {
-        const { status, data } = await client.get<{ id: number }[]>('/?ort=Karlsruhe', {
+        const { status, data } = await client.get<{ id: number }[]>('', {
+            params: { ort: 'Karlsruhe' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -142,7 +145,8 @@ describe('GET /rest', () => {
     });
 
     it('nicht-vorhandener Name - 404', async () => {
-        const { status } = await client.get('/?name=NICHTVORHANDEN_XYZ', {
+        const { status } = await client.get('', {
+            params: { name: 'NICHTVORHANDEN_XYZ' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -150,7 +154,7 @@ describe('GET /rest', () => {
     });
 
     it('kein Token - 401', async () => {
-        const { status } = await client.get('/');
+        const { status } = await client.get('');
 
         expect(status).toBe(401);
     });
@@ -168,7 +172,7 @@ describe('QUERY /rest', () => {
             name: `Query Test HS ${Date.now()}`,
             adresse: { strasse: 'Teststraße', hausnummer: '1', plz: '99999', ort: 'Testort' },
         };
-        const created = await client.post<null>('/', neueHochschule, {
+        const created = await client.post<null>('', neueHochschule, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
         locationPath = created.headers[LOCATION] as string;
@@ -187,7 +191,7 @@ describe('QUERY /rest', () => {
     it('Suche nach Name via QUERY - 200', async () => {
         const { status, data } = await client.request<{ name: string }[]>({
             method: 'QUERY',
-            url: '/',
+            url: '',
             data: { name: 'Karlsruhe' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -199,7 +203,7 @@ describe('QUERY /rest', () => {
     it('Suche ohne Body via QUERY - 200', async () => {
         const { status, data } = await client.request<unknown[]>({
             method: 'QUERY',
-            url: '/',
+            url: '',
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
 
@@ -210,7 +214,7 @@ describe('QUERY /rest', () => {
     it('nicht-vorhandener Name via QUERY - 404', async () => {
         const { status } = await client.request({
             method: 'QUERY',
-            url: '/',
+            url: '',
             data: { name: 'NICHTVORHANDEN_XYZ' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -221,7 +225,7 @@ describe('QUERY /rest', () => {
     it('ungueltiges JSON via QUERY - 400', async () => {
         const { status } = await client.request({
             method: 'QUERY',
-            url: '/',
+            url: '',
             data: 'kein-json{{{',
             headers: {
                 Authorization: `${BEARER} ${adminToken}`,
@@ -235,7 +239,7 @@ describe('QUERY /rest', () => {
     it('kein Token via QUERY - 401', async () => {
         const { status } = await client.request({
             method: 'QUERY',
-            url: '/',
+            url: '',
             data: { name: 'Karlsruhe' },
         });
 
