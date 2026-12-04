@@ -1,6 +1,6 @@
-// oxlint-disable no-magic-numbers
+// oxlint-disable no-magic-numbers, max-lines-per-function
 import { BEARER, LOCATION } from '../constants.mts';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, test } from 'vitest';
 import { client } from './client.mts';
 import { getToken } from './token.mts';
 
@@ -31,7 +31,7 @@ describe('DELETE /rest/:id', () => {
         return Number(location.split('/').at(-1));
     };
 
-    it('loeschen als admin - 204', async () => {
+    test('loeschen als admin - 204', async () => {
         const id = await createHochschule(adminToken);
 
         const { status } = await client.delete(`/${id}`, {
@@ -41,7 +41,7 @@ describe('DELETE /rest/:id', () => {
         expect(status).toBe(204);
     });
 
-    it('nicht-vorhandene ID - 404', async () => {
+    test('nicht-vorhandene ID - 404', async () => {
         const { status } = await client.delete('/999999', {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -49,7 +49,7 @@ describe('DELETE /rest/:id', () => {
         expect(status).toBe(404);
     });
 
-    it('ungueltige ID - 400', async () => {
+    test('ungueltige ID - 400', async () => {
         const { status } = await client.delete('/xy', {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -57,7 +57,7 @@ describe('DELETE /rest/:id', () => {
         expect(status).toBe(400);
     });
 
-    it('kein Token - 401', async () => {
+    test('kein Token - 401', async () => {
         const id = await createHochschule(adminToken);
 
         const { status } = await client.delete(`/${id}`);
@@ -69,7 +69,7 @@ describe('DELETE /rest/:id', () => {
         expect(status).toBe(401);
     });
 
-    it('als user (verboten) - 403', async () => {
+    test('als user (verboten) - 403', async () => {
         const id = await createHochschule(adminToken);
 
         const { status } = await client.delete(`/${id}`, {

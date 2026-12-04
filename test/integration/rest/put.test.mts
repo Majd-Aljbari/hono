@@ -1,6 +1,6 @@
-// oxlint-disable no-magic-numbers
+// oxlint-disable no-magic-numbers, max-lines-per-function, no-hooks
 import { BEARER, IF_MATCH, LOCATION } from '../constants.mts';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { client } from './client.mts';
 import { getToken } from './token.mts';
 
@@ -36,7 +36,7 @@ describe('PUT /rest/:id', () => {
         }
     });
 
-    it('aktualisieren als admin - 204', async () => {
+    test('aktualisieren als admin - 204', async () => {
         const { status, headers } = await client.put(
             `/${testId}`,
             { name: `PUT Updated ${Date.now()}`, homepage: 'https://www.updated.de' },
@@ -49,12 +49,12 @@ describe('PUT /rest/:id', () => {
         );
 
         expect(status).toBe(204);
-        const newEtag = headers.etag as string;
+        const newEtag = headers['etag'] as string;
         expect(newEtag).toMatch(/^"\d+"$/u);
         currentVersion++;
     });
 
-    it('aktualisieren als user - 204', async () => {
+    test('aktualisieren als user - 204', async () => {
         const { status } = await client.put(
             `/${testId}`,
             { name: `PUT User Updated ${Date.now()}` },
@@ -70,7 +70,7 @@ describe('PUT /rest/:id', () => {
         currentVersion++;
     });
 
-    it('veraltete Versionsnummer - 412', async () => {
+    test('veraltete Versionsnummer - 412', async () => {
         const { status } = await client.put(
             `/${testId}`,
             { name: `PUT Veraltet ${Date.now()}` },
@@ -85,7 +85,7 @@ describe('PUT /rest/:id', () => {
         expect(status).toBe(412);
     });
 
-    it('fehlende Versionsnummer - 412', async () => {
+    test('fehlende Versionsnummer - 412', async () => {
         const { status } = await client.put(
             `/${testId}`,
             { name: `PUT Ohne Version ${Date.now()}` },
@@ -95,7 +95,7 @@ describe('PUT /rest/:id', () => {
         expect(status).toBe(412);
     });
 
-    it('nicht-vorhandene ID - 404', async () => {
+    test('nicht-vorhandene ID - 404', async () => {
         const { status } = await client.put(
             '/999999',
             { name: 'Nicht Vorhanden' },
@@ -110,7 +110,7 @@ describe('PUT /rest/:id', () => {
         expect(status).toBe(404);
     });
 
-    it('ungueltige ID - 400', async () => {
+    test('ungueltige ID - 400', async () => {
         const { status } = await client.put(
             '/xy',
             { name: 'Ungueltige ID' },
@@ -125,7 +125,7 @@ describe('PUT /rest/:id', () => {
         expect(status).toBe(400);
     });
 
-    it('kein Token - 401', async () => {
+    test('kein Token - 401', async () => {
         const { status } = await client.put(`/${testId}`, { name: 'Kein Token' });
 
         expect(status).toBe(401);

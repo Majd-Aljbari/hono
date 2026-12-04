@@ -16,7 +16,6 @@ import {
 } from './problem-details.mts';
 import { type ZodError } from 'zod';
 import { router as authRouter } from './security/auth-router.mts';
-import { compress } from 'hono/compress';
 import { cors } from 'hono/cors';
 import { corsOptions } from './config/cors-options.mts';
 import { defineMiddleware } from 'hono/factory';

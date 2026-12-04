@@ -1,4 +1,3 @@
-// oxlint-disable max-lines
 // oxlint-disable func-style
 // oxlint-disable no-magic-numbers
 // Copyright (C) 2026 - present Juergen Zimmermann, Hochschule Karlsruhe
@@ -39,6 +38,7 @@ const plzWerte = ['76133', '76131', '68163', '75175'];
 
 const tlsDir = '../../src/config/tls';
 const cert = open(`${tlsDir}/certificate.crt`);
+const key = open(`${tlsDir}/key.pem`);
 
 export function setup() {
     const body = { username: 'admin', password: 'p' };
@@ -146,7 +146,7 @@ export const options: Options = {
         },
     },
 
-    tlsAuth: [{ cert }],
+    tlsAuth: [{ cert, key }],
     tlsVersion: http.TLS_1_3, // DevSkim: ignore DS440000
     insecureSkipTLSVerify: true,
 };

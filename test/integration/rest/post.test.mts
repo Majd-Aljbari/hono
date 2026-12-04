@@ -1,6 +1,6 @@
-// oxlint-disable no-magic-numbers
-import { BEARER, CONTENT_TYPE, LOCATION } from '../constants.mts';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+// oxlint-disable max-lines-per-function, no-hooks
+import { BEARER, LOCATION } from '../constants.mts';
+import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { client } from './client.mts';
 import { getToken } from './token.mts';
 
@@ -42,7 +42,7 @@ describe('POST /rest', () => {
         }
     });
 
-    it('neue Hochschule als admin - 201', async () => {
+    test('neue Hochschule als admin - 201', async () => {
         const hochschule = {
             ...neueHochschule,
             name: `POST Admin HS ${Date.now()}`,
@@ -63,13 +63,13 @@ describe('POST /rest', () => {
 
         expect(status).toBe(201);
         const location = headers[LOCATION] as string;
-        expect(location).toBeTruthy();
+        expect(location).not.toBe('');
         const id = Number(location.split('/').at(-1));
         expect(id).toBeGreaterThan(0);
         createdId = id;
     });
 
-    it('neue Hochschule als user - 201', async () => {
+    test('neue Hochschule als user - 201', async () => {
         const hochschule = {
             ...neueHochschule,
             name: `POST User HS ${Date.now()}`,
@@ -90,12 +90,12 @@ describe('POST /rest', () => {
 
         expect(status).toBe(201);
         const location = headers[LOCATION] as string;
-        expect(location).toBeTruthy();
+        expect(location).not.toBe('');
         const id = Number(location.split('/').at(-1));
         createdId = id;
     });
 
-    it('bereits existierender Name - 422', async () => {
+    test('bereits existierender Name - 422', async () => {
         const hochschule = {
             name: 'Hochschule Karlsruhe',
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: '44444', ort: 'Testort' },
@@ -108,7 +108,7 @@ describe('POST /rest', () => {
         expect(status).toBe(422);
     });
 
-    it('ungueltige Daten (PLZ falsch) - 422', async () => {
+    test('ungueltige Daten (PLZ falsch) - 422', async () => {
         const hochschule = {
             name: `Ungueltig HS ${Date.now()}`,
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: 'FALSCH', ort: 'Testort' },
@@ -121,7 +121,7 @@ describe('POST /rest', () => {
         expect(status).toBe(422);
     });
 
-    it('kein Token - 401', async () => {
+    test('kein Token - 401', async () => {
         const hochschule = {
             name: `Kein Token HS ${Date.now()}`,
             adresse: { strasse: 'Teststr', hausnummer: '1', plz: '55555', ort: 'Testort' },

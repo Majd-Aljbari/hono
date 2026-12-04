@@ -1,7 +1,7 @@
-import process from 'node:process';
 import { baseURL } from './constants.mts';
+import process from 'node:process';
 
-export async function setup() {
+export const setup = async () => {
     process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
     const response = await fetch(`${baseURL}/health/liveness`);
@@ -11,4 +11,4 @@ export async function setup() {
         );
     }
     console.log(`\nIntegrationstests: Server erreichbar unter ${baseURL}`);
-}
+};

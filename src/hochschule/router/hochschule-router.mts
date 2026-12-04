@@ -1,4 +1,4 @@
-// oxlint-disable no-magic-numbers
+// oxlint-disable no-magic-numbers, max-lines-per-function
 import { type Context, Hono } from 'hono';
 import { HochschuleService } from '../service/hochschule-service.mts';
 import { Pageable } from '../repository/pageable.mts';

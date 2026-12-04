@@ -1,6 +1,6 @@
-// oxlint-disable no-magic-numbers
+// oxlint-disable no-magic-numbers, max-lines-per-function, no-hooks, prefer-expect-assertions
 import { BEARER, CONTENT_TYPE, IF_NONE_MATCH, LOCATION } from '../constants.mts';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { client } from './client.mts';
 import { getToken } from './token.mts';
 
@@ -17,7 +17,7 @@ describe('GET /rest/:id', () => {
         adminToken = await getToken('admin', 'p');
     });
 
-    it('vorhandene ID - 200', async () => {
+    test('vorhandene ID - 200', async () => {
         const { status, headers, data } = await client.get<{
             id: number;
             name: string;
@@ -29,11 +29,11 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(200);
         expect(headers[CONTENT_TYPE]).toContain('application/json');
         expect(data.id).toBe(ID_VORHANDEN);
-        expect(data.name).toBeTruthy();
-        expect(headers.etag).toMatch(/^"\d+"$/u);
+        expect(data.name).not.toBe('');
+        expect(headers['etag']).toMatch(/^"\d+"$/u);
     });
 
-    it('vorhandene ID mit veraltetem ETag - 200', async () => {
+    test('vorhandene ID mit veraltetem ETag - 200', async () => {
         const { status } = await client.get(`/${ID_VORHANDEN}`, {
             headers: {
                 Authorization: `${BEARER} ${adminToken}`,
@@ -44,11 +44,11 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(200);
     });
 
-    it('vorhandene ID mit aktuellem ETag - 304', async () => {
+    test('vorhandene ID mit aktuellem ETag - 304', async () => {
         const first = await client.get<{ version: number }>(`/${ID_VORHANDEN}`, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
-        const etag = first.headers.etag as string;
+        const etag = first.headers['etag'] as string;
 
         const { status } = await client.get(`/${ID_VORHANDEN}`, {
             headers: {
@@ -60,7 +60,7 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(304);
     });
 
-    it('vorhandene ID mit ungueltigem ETag - 422', async () => {
+    test('vorhandene ID mit ungueltigem ETag - 422', async () => {
         const { status } = await client.get(`/${ID_VORHANDEN}`, {
             headers: {
                 Authorization: `${BEARER} ${adminToken}`,
@@ -71,7 +71,7 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(422);
     });
 
-    it('nicht-vorhandene ID - 404', async () => {
+    test('nicht-vorhandene ID - 404', async () => {
         const { status } = await client.get(`/${ID_NICHT_VORHANDEN}`, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -79,7 +79,7 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(404);
     });
 
-    it('ungueltige ID - 400', async () => {
+    test('ungueltige ID - 400', async () => {
         const { status } = await client.get(`/${ID_UNGUELTIG}`, {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -87,7 +87,7 @@ describe('GET /rest/:id', () => {
         expect(status).toBe(400);
     });
 
-    it('kein Token - 401', async () => {
+    test('kein Token - 401', async () => {
         const { status } = await client.get(`/${ID_VORHANDEN}`);
 
         expect(status).toBe(401);
@@ -101,7 +101,7 @@ describe('GET /rest', () => {
         adminToken = await getToken('admin', 'p');
     });
 
-    it('alle Hochschulen - 200', async () => {
+    test('alle Hochschulen - 200', async () => {
         const { status, headers, data } = await client.get<unknown[]>('', {
             headers: { Authorization: `${BEARER} ${adminToken}` },
         });
@@ -111,7 +111,7 @@ describe('GET /rest', () => {
         expect(data.length).toBeGreaterThan(0);
     });
 
-    it('Suche nach Name - 200', async () => {
+    test('Suche nach Name - 200', async () => {
         const { status, data } = await client.get<{ name: string }[]>('', {
             params: { name: 'Karlsruhe' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
@@ -119,12 +119,12 @@ describe('GET /rest', () => {
 
         expect(status).toBe(200);
         expect(data.length).toBeGreaterThan(0);
-        for (const h of data) {
-            expect(h.name.toLowerCase()).toContain('karlsruhe');
+        for (const hs of data) {
+            expect(hs.name.toLowerCase()).toContain('karlsruhe');
         }
     });
 
-    it('Suche nach PLZ - 200', async () => {
+    test('Suche nach PLZ - 200', async () => {
         const { status, data } = await client.get<{ id: number }[]>('', {
             params: { plz: '76133' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
@@ -134,7 +134,7 @@ describe('GET /rest', () => {
         expect(data.length).toBeGreaterThan(0);
     });
 
-    it('Suche nach Ort - 200', async () => {
+    test('Suche nach Ort - 200', async () => {
         const { status, data } = await client.get<{ id: number }[]>('', {
             params: { ort: 'Karlsruhe' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
@@ -144,7 +144,7 @@ describe('GET /rest', () => {
         expect(data.length).toBeGreaterThan(0);
     });
 
-    it('nicht-vorhandener Name - 404', async () => {
+    test('nicht-vorhandener Name - 404', async () => {
         const { status } = await client.get('', {
             params: { name: 'NICHTVORHANDEN_XYZ' },
             headers: { Authorization: `${BEARER} ${adminToken}` },
@@ -153,7 +153,7 @@ describe('GET /rest', () => {
         expect(status).toBe(404);
     });
 
-    it('kein Token - 401', async () => {
+    test('kein Token - 401', async () => {
         const { status } = await client.get('');
 
         expect(status).toBe(401);
@@ -188,7 +188,7 @@ describe('QUERY /rest', () => {
         }
     });
 
-    it('Suche nach Name via QUERY - 200', async () => {
+    test('Suche nach Name via QUERY - 200', async () => {
         const { status, data } = await client.request<{ name: string }[]>({
             method: 'QUERY',
             url: '',
@@ -200,7 +200,7 @@ describe('QUERY /rest', () => {
         expect(data.length).toBeGreaterThan(0);
     });
 
-    it('Suche ohne Body via QUERY - 200', async () => {
+    test('Suche ohne Body via QUERY - 200', async () => {
         const { status, data } = await client.request<unknown[]>({
             method: 'QUERY',
             url: '',
@@ -211,7 +211,7 @@ describe('QUERY /rest', () => {
         expect(data.length).toBeGreaterThan(0);
     });
 
-    it('nicht-vorhandener Name via QUERY - 404', async () => {
+    test('nicht-vorhandener Name via QUERY - 404', async () => {
         const { status } = await client.request({
             method: 'QUERY',
             url: '',
@@ -222,7 +222,7 @@ describe('QUERY /rest', () => {
         expect(status).toBe(404);
     });
 
-    it('ungueltiges JSON via QUERY - 400', async () => {
+    test('ungueltiges JSON via QUERY - 400', async () => {
         const { status } = await client.request({
             method: 'QUERY',
             url: '',
@@ -236,7 +236,7 @@ describe('QUERY /rest', () => {
         expect(status).toBe(400);
     });
 
-    it('kein Token via QUERY - 401', async () => {
+    test('kein Token via QUERY - 401', async () => {
         const { status } = await client.request({
             method: 'QUERY',
             url: '',
