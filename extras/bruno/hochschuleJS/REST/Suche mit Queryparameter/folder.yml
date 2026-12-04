@@ -1,0 +1,7 @@
+info:
+  name: Suche mit Queryparameter
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

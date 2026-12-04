@@ -1,0 +1,7 @@
+info:
+  name: Suche mit QUERY-Methode
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit

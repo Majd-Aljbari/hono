@@ -1,0 +1,27 @@
+info:
+  name: Kein Token
+  type: http
+  seq: 6
+
+http:
+  method: QUERY
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Karlsruhe"
+      }
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

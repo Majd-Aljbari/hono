@@ -1,0 +1,35 @@
+info:
+  name: Falsche ID
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{restUrl}}/:id"
+  headers:
+    - name: If-Match
+      value: '"0"'
+  params:
+    - name: id
+      value: xy
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Falsche ID Test"
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

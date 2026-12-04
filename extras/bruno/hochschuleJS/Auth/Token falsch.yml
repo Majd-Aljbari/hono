@@ -1,0 +1,29 @@
+info:
+  name: Token falsch
+  type: http
+  seq: 3
+
+http:
+  method: QUERY
+  url: "{{tokenUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "admin",
+        "password": "FALSCH"
+      }
+
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

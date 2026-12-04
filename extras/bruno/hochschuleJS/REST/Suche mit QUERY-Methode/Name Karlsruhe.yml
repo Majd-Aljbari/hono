@@ -1,0 +1,35 @@
+info:
+  name: Name Karlsruhe
+  type: http
+  seq: 2
+
+http:
+  method: QUERY
+  url: "{{restUrl}}"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Karlsruhe"
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

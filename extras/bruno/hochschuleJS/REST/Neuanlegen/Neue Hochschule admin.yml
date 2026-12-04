@@ -1,0 +1,51 @@
+info:
+  name: Neue Hochschule admin
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  headers:
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bruno Test Hochschule",
+        "homepage": "https://www.bruno-test.de",
+        "adresse": {
+          "strasse": "Teststraße",
+          "hausnummer": "1",
+          "plz": "88888",
+          "ort": "Teststadt"
+        },
+        "studenten": [
+          {
+            "matrikelnummer": "MAT-BRUNO-001",
+            "vorname": "Bruno",
+            "nachname": "Tester",
+            "email": "bruno.tester@test.de"
+          }
+        ]
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.headers['location']
+      operator: matches
+      value: /rest\/[1-9]\d*$
+    - expression: res.body
+      operator: isString
+    - expression: res.body
+      operator: isEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

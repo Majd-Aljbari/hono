@@ -1,0 +1,40 @@
+info:
+  name: Hochschule aktualisieren
+  type: graphql
+  seq: 2
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      mutation {
+        updateHochschule(
+          id: "1003",
+          version: 0,
+          input: {
+            name: "DHBW Karlsruhe aktualisiert",
+            homepage: "https://www.dhbw-karlsruhe.de"
+          }
+        )
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.data.updateHochschule
+      operator: gte
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

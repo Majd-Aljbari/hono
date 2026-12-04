@@ -1,0 +1,42 @@
+info:
+  name: Suche alle Hochschulen
+  type: graphql
+  seq: 2
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen {
+          id
+          name
+          homepage
+          adresse {
+            plz
+            ort
+          }
+        }
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.data.hochschulen
+      operator: isArray
+    - expression: res.body.data.hochschulen
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

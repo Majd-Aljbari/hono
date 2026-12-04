@@ -1,0 +1,33 @@
+info:
+  name: Kein Token
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Kein Token Hochschule",
+        "adresse": {
+          "strasse": "Teststr",
+          "hausnummer": "1",
+          "plz": "12345",
+          "ort": "Testort"
+        }
+      }
+  auth: none
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

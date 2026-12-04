@@ -1,0 +1,33 @@
+info:
+  name: Fehlende Version
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{restUrl}}/:id"
+  headers:
+  params:
+    - name: id
+      value: "1000"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Fehlende Version Test"
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "412"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

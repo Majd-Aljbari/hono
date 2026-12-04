@@ -1,0 +1,35 @@
+info:
+  name: Ungueltige PLZ
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{restUrl}}"
+  headers:
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test Ungueltige PLZ",
+        "adresse": {
+          "strasse": "Teststr",
+          "hausnummer": "1",
+          "plz": "FALSCH",
+          "ort": "Testort"
+        }
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "422"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

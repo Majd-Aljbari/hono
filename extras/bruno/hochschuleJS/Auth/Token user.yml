@@ -1,0 +1,39 @@
+info:
+  name: Token user
+  type: http
+  seq: 2
+
+http:
+  method: QUERY
+  url: "{{tokenUrl}}"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "user",
+        "password": "p"
+      }
+
+  auth: none
+
+runtime:
+  scripts:
+    - type: post-response
+      code: |-
+        const data = res.getBody();
+        if (data.access_token) {
+          bru.setEnvVar("token_user", data.access_token);
+        }
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.access_token
+      operator: matches
+      value: .+\..+\..+
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

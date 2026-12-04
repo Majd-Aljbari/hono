@@ -1,0 +1,37 @@
+info:
+  name: Nicht-vorhandener Name
+  type: graphql
+  seq: 4
+
+graphql:
+  method: POST
+  url: "{{graphqlUrl}}"
+  headers:
+    - name: Accept
+      value: application/graphql-response+json
+  body:
+    query: |-
+      {
+        hochschulen(suchparameter: { name: "NICHTVORHANDEN_XYZ" }) {
+          id
+          name
+        }
+      }
+
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.data.hochschulen
+      operator: isArray
+    - expression: res.body.data.hochschulen
+      operator: isEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

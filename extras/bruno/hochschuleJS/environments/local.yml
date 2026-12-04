@@ -1,0 +1,70 @@
+name: local
+variables:
+  - name: baseUrl
+    value: "https://PC_Tim:3000"
+    secret: false
+    enabled: true
+  - name: restUrl
+    value: "https://PC_Tim:3000/rest"
+    secret: false
+    enabled: true
+  - name: graphqlUrl
+    value: "https://PC_Tim:3000/graphql"
+    secret: false
+    enabled: true
+  - name: healthUrl
+    value: "https://PC_Tim:3000/health"
+    secret: false
+    enabled: true
+  - name: authUrl
+    value: "https://PC_Tim:3000/auth"
+    secret: false
+    enabled: true
+  - name: tokenUrl
+    value: "https://PC_Tim:3000/auth/token"
+    secret: false
+    enabled: true
+  - name: keycloakUrl
+    value: "https://localhost:8843"
+    secret: false
+    enabled: true
+  - name: realm
+    value: "javascript"
+    secret: false
+    enabled: true
+  - name: realmUrl
+    value: "https://localhost:8843/realms/javascript"
+    secret: false
+    enabled: true
+  - name: oidcUrl
+    value: "https://localhost:8843/realms/javascript/protocol/openid-connect"
+    secret: false
+    enabled: true
+  - name: oidcTokenUrl
+    value: "https://localhost:8843/realms/javascript/protocol/openid-connect/token"
+    secret: false
+    enabled: true
+  - name: clientId
+    value: "javascript-client"
+    secret: false
+    enabled: true
+  - name: clientSecret
+    value: "yPbRUMZTstne8CcqJhqlEuH6IPQNroa3mxErr5lrNvUI5vUMRR5W1LVK2d0PIaKxCAYMX3iifji7ojCt6xBDnY"
+    secret: false
+    enabled: true
+  - name: username
+    value: "admin"
+    secret: false
+    enabled: true
+  - name: password
+    value: "p"
+    secret: false
+    enabled: true
+  - name: token_admin
+    value: ""
+    secret: false
+    enabled: true
+  - name: token_user
+    value: ""
+    secret: false
+    enabled: true

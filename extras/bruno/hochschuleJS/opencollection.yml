@@ -1,0 +1,60 @@
+opencollection: 1.0.0
+
+info:
+  name: hochschuleJS
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: baseUrl
+      value: https://PC_Tim:3000
+    - name: restUrl
+      value: "{{baseUrl}}/rest"
+    - name: graphqlUrl
+      value: "{{baseUrl}}/graphql"
+    - name: healthUrl
+      value: "{{baseUrl}}/health"
+    - name: authUrl
+      value: "{{baseUrl}}/auth"
+    - name: tokenUrl
+      value: "{{authUrl}}/token"
+    - name: keycloakUrl
+      value: https://PC_Tim:8843
+    - name: realm
+      value: javascript
+    - name: realmUrl
+      value: "{{keycloakUrl}}/realms/{{realm}}"
+    - name: oidcUrl
+      value: "{{realmUrl}}/protocol/openid-connect"
+    - name: oidcTokenUrl
+      value: "{{oidcUrl}}/token"
+    - name: clientId
+      value: javascript-client
+    - name: clientSecret
+      value: yPbRUMZTstne8CcqJhqlEuH6IPQNroa3mxErr5lrNvUI5vUMRR5W1LVK2d0PIaKxCAYMX3iifji7ojCt6xBDnY
+    - name: username
+      value: admin
+    - name: password
+      value: p
+    - name: baseUrl
+      value: https://localhost:3000
+      disabled: true
+    - name: keycloakUrl
+      value: https://localhost:8843
+      disabled: true
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
