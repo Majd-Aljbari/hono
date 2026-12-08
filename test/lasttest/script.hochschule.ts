@@ -204,7 +204,11 @@ export function getByNameNichtVorhanden() {
 }
 
 export function postHochschule() {
-    const tokenResponse = http.request<'text'>('QUERY', tokenUrl, JSON.stringify({ username: 'admin', password: 'p' }));
+    const tokenResponse = http.request<'text'>(
+        'QUERY',
+        tokenUrl,
+        JSON.stringify({ username: 'admin', password: 'p' }),
+    );
     expect(tokenResponse.status).toBe(200);
     const token = JSON.parse(tokenResponse.body).access_token;
 

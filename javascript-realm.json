@@ -4,10 +4,7 @@
   "accessTokenLifespan": 1800,
   "ssoSessionIdleTimeout": 3600,
   "roles": {
-    "realm": [
-      { "name": "admin" },
-      { "name": "user" }
-    ]
+    "realm": [{ "name": "admin" }, { "name": "user" }]
   },
   "clients": [
     {

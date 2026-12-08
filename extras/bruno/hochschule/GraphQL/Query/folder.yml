@@ -13,8 +13,8 @@ request:
       clientSecret: "{{clientSecret}}"
       placement: body
     resourceOwner:
-      username: {{username}}
-      password: {{password}}
+      username: { { username } }
+      password: { { password } }
     tokenConfig:
       id: credentials
       placement:
