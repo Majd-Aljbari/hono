@@ -31,7 +31,8 @@ const graphqlUrl = `${baseUrl}/graphql`;
 const tokenUrl = `${baseUrl}/auth/token`;
 
 const ids = [1000, 1001, 1002, 1003];
-const namen = ['Karlsruhe', 'KIT', 'Baden', 'Pforzheim', 'Mannheim'];
+const idsVersion0 = [1001, 1002, 1003];
+const namen = ['Karlsruhe', 'Institut', 'Baden', 'Pforzheim', 'Heilbronn'];
 const namenNichtVorhanden = ['qqq', 'xxx', 'yyy', 'zzz'];
 const orte = ['Karlsruhe', 'Mannheim', 'Pforzheim'];
 const plzWerte = ['76133', '76131', '68163', '75175'];
@@ -39,6 +40,8 @@ const plzWerte = ['76133', '76131', '68163', '75175'];
 const tlsDir = '../../src/config/tls';
 const cert = open(`${tlsDir}/certificate.crt`);
 const key = open(`${tlsDir}/key.pem`);
+
+type SetupData = { readonly token: string };
 
 export function setup() {
     const body = { username: 'admin', password: 'p' };
@@ -151,53 +154,65 @@ export const options: Options = {
     insecureSkipTLSVerify: true,
 };
 
-export function getById() {
+export function getById(data: SetupData) {
     const id = ids[Math.floor(Math.random() * ids.length)];
-    const response = http.get(`${restUrl}/${id}`);
+    const response = http.get(`${restUrl}/${id}`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+    });
 
     expect(response.status).toBe(200);
     expect(response.headers['Content-Type']).toContain('application/json');
     sleep(1);
 }
 
-export function getByIdNotModified() {
-    const id = ids[Math.floor(Math.random() * ids.length)];
-    const response = http.get(`${restUrl}/${id}`, { headers: { 'If-None-Match': '"0"' } });
+export function getByIdNotModified(data: SetupData) {
+    const id = idsVersion0[Math.floor(Math.random() * idsVersion0.length)];
+    const response = http.get(`${restUrl}/${id}`, {
+        headers: { Authorization: `Bearer ${data.token}`, 'If-None-Match': '"0"' },
+    });
 
     expect(response.status).toBe(304);
     sleep(1);
 }
 
-export function getByName() {
+export function getByName(data: SetupData) {
     const name = namen[Math.floor(Math.random() * namen.length)];
-    const response = http.get(`${restUrl}?name=${name}`);
+    const response = http.get(`${restUrl}?name=${name}`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+    });
 
     expect(response.status).toBe(200);
     expect(response.headers['Content-Type']).toContain('application/json');
     sleep(1);
 }
 
-export function getByOrt() {
+export function getByOrt(data: SetupData) {
     const ort = orte[Math.floor(Math.random() * orte.length)];
-    const response = http.get(`${restUrl}?ort=${ort}`);
+    const response = http.get(`${restUrl}?ort=${ort}`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+    });
 
     expect(response.status).toBe(200);
     expect(response.headers['Content-Type']).toContain('application/json');
     sleep(1);
 }
 
-export function getByPlz() {
+export function getByPlz(data: SetupData) {
     const plz = plzWerte[Math.floor(Math.random() * plzWerte.length)];
-    const response = http.get(`${restUrl}?plz=${plz}`);
+    const response = http.get(`${restUrl}?plz=${plz}`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+    });
 
     expect(response.status).toBe(200);
     expect(response.headers['Content-Type']).toContain('application/json');
     sleep(1);
 }
 
-export function getByNameNichtVorhanden() {
+export function getByNameNichtVorhanden(data: SetupData) {
     const name = namenNichtVorhanden[Math.floor(Math.random() * namenNichtVorhanden.length)];
-    const response = http.get(`${restUrl}?name=${name}`);
+    const response = http.get(`${restUrl}?name=${name}`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+    });
 
     expect(response.status).toBe(404);
     sleep(1);
