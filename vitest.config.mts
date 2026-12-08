@@ -14,10 +14,6 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import { defineConfig } from 'vitest/config';
-import process from 'node:process';
-
-// selbst-signiertes Zertifikat
-process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
 // https://vitest.dev/config
 // oxlint-disable-next-line import/no-default-export
@@ -55,6 +51,9 @@ export default defineConfig({
 
                     // https://vitest.dev/config/globalsetup.html
                     globalSetup: './test/integration/setup.global.mts',
+
+                    // https://vitest.dev/config/setupfiles.html
+                    setupFiles: ['./test/integration/setup.mts'],
 
                     testTimeout: 2_000,
                 },
